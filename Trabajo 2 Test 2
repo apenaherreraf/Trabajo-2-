@@ -1,0 +1,396 @@
+// Bloque 1: Ejercicios con Cadenas 
+
+// EJERCICIO 1: Contar caracteres de una frase publicitaria
+let frase = "La tecnología avanza";
+console.log(`La frase tiene ${frase.length} caracteres.`);
+
+// Explicación:
+// Usamos la propiedad .length para contar la cantidad total de caracteres
+// (incluye letras, espacios y acentos) dentro de la cadena "frase".
+// Luego mostramos el resultado con una plantilla de texto.
+// ________________________________________________________________________________
+
+// EJERCICIO 2: Contar apariciones de una vocal en un título
+let titulo = "Programación avanzada";
+let vocal = 'a';
+let contador = 0;
+
+for (let i = 0; i < titulo.length; i++) {
+  if (titulo[i].toLowerCase() === vocal) {
+    contador++;
+  }
+}
+
+console.log(`La vocal '${vocal}' aparece ${contador} veces.`);
+
+// Explicación:
+// Recorremos cada carácter del texto "titulo" con un ciclo for.
+// Convertimos cada letra a minúscula con .toLowerCase() para que la comparación
+// no dependa de mayúsculas o minúsculas.
+// Cada vez que encontramos la vocal elegida, aumentamos el contador en 1.
+// ________________________________________________________________________________
+
+// EJERCICIO 3: Invertir un nombre de producto
+let producto = "Laptop";
+let invertido = producto.split('').reverse().join('');
+console.log(invertido);
+
+// Explicación:
+// 1. .split('') separa la cadena en un arreglo de letras: ["L", "a", "p", "t", "o", "p"]
+// 2. .reverse() invierte el orden del arreglo.
+// 3. .join('') une las letras nuevamente en una cadena.
+// Resultado final: "potpaL"
+// ________________________________________________________________________________
+
+// EJERCICIO 4: Comparar nombres de ciudades por longitud
+let ciudad1 = "Milagro";
+let ciudad2 = "Guayaquil";
+
+if (ciudad1.length > ciudad2.length) {
+  console.log(`La palabra '${ciudad1}' tiene más letras.`);
+} else if (ciudad2.length > ciudad1.length) {
+  console.log(`La palabra '${ciudad2}' tiene más letras.`);
+} else {
+  console.log("Ambas palabras tienen la misma cantidad de letras.");
+}
+
+// Explicación:
+// Usamos la propiedad .length para comparar el número de caracteres de cada ciudad.
+// Dependiendo de cuál sea mayor, mostramos un mensaje diferente.
+// Si son iguales, se indica que ambas tienen la misma longitud.
+// ________________________________________________________________________________
+
+// EJERCICIO 5: Obtener iniciales de un cargo profesional
+let cargo = "Director General Académico";
+let palabras = cargo.split(" ");
+let iniciales = "";
+
+for (let i = 0; i < palabras.length; i++) {
+  iniciales += palabras[i][0].toUpperCase() + ".";
+}
+
+console.log(iniciales);
+
+// Explicación:
+// 1. .split(" ") separa el texto en un arreglo de palabras.
+// 2. Recorremos cada palabra y tomamos su primera letra (índice 0).
+// 3. Convertimos cada letra a mayúscula y agregamos un punto.
+// Resultado: "D.G.A."
+// ________________________________________________________________________________
+
+// Bloque 2 (versión con Arreglos del bloque1)
+
+// EJERCICIO 1: Contar caracteres de varias frases publicitarias
+let frases = ["La tecnología avanza", "Innovar para crecer", "Calidad garantizada"];
+
+for (let i = 0; i < frases.length; i++) {
+  console.log(`"${frases[i]}" → ${frases[i].length} caracteres`);
+}
+
+// Explicación:
+// Recorremos el arreglo "frases" con un bucle for.
+// Para cada elemento, usamos .length para contar los caracteres (incluye espacios).
+// Mostramos el resultado con una plantilla de texto.
+// ________________________________________________________________________________
+
+// EJERCICIO 2: Contar apariciones de una vocal en cada título
+let titulos = ["Programación avanzada", "Desarrollo web", "Análisis de datos"];
+let vocal = 'a';
+
+for (let i = 0; i < titulos.length; i++) {
+  let contador = 0;
+  for (let j = 0; j < titulos[i].length; j++) {
+    if (titulos[i][j].toLowerCase() === vocal) {
+      contador++;
+    }
+  }
+  console.log(`"${titulos[i]}" → ${contador} ${contador === 1 ? "vez" : "veces"} la '${vocal}'`);
+}
+
+// Explicación:
+// Se recorre cada título del arreglo "titulos".
+// Dentro del bucle, otro for revisa cada letra del título.
+// Si la letra coincide con la vocal elegida (minúscula), se incrementa el contador.
+// Al final se muestra el número de apariciones de esa vocal.
+// ________________________________________________________________________________
+
+// EJERCICIO 3: Invertir los nombres de varios productos
+let productos = ["Laptop", "Celular", "Tablet"];
+
+for (let i = 0; i < productos.length; i++) {
+  let invertido = productos[i].split('').reverse().join('');
+  console.log(`"${productos[i]}" → "${invertido}"`);
+}
+
+// Explicación:
+// Para cada producto, se convierte la cadena en un arreglo con .split('').
+// Luego se invierte con .reverse() y se vuelve a unir con .join('').
+// Finalmente, se muestra el producto original y su versión invertida.
+// ________________________________________________________________________________
+
+// EJERCICIO 4: Comparar longitudes de nombres de ciudades
+let ciudades = ["Milagro", "Guayaquil", "Quito", "Cuenca"];
+let ciudadMasLarga = ciudades[0];
+
+for (let i = 1; i < ciudades.length; i++) {
+  if (ciudades[i].length > ciudadMasLarga.length) {
+    ciudadMasLarga = ciudades[i];
+  }
+}
+
+console.log(`La ciudad con más letras es '${ciudadMasLarga}' (${ciudadMasLarga.length} letras).`);
+
+// Explicación:
+// Comenzamos suponiendo que la primera ciudad es la más larga.
+// Luego comparamos su longitud con las demás usando un ciclo for.
+// Si encontramos una más larga, actualizamos la variable "ciudadMasLarga".
+// Al final mostramos el nombre y la cantidad de letras de la más larga.
+// ________________________________________________________________________________
+
+// EJERCICIO 5: Obtener iniciales de varios cargos profesionales
+let cargos = ["Director General Académico", "Jefe de Laboratorio", "Asistente Administrativo"];
+
+for (let i = 0; i < cargos.length; i++) {
+  let palabras = cargos[i].split(" ");
+  let iniciales = "";
+
+  for (let j = 0; j < palabras.length; j++) {
+    iniciales += palabras[j][0].toUpperCase() + ".";
+  }
+
+  console.log(`"${cargos[i]}" → ${iniciales}`);
+}
+
+// Explicación:
+// Se recorre el arreglo "cargos".
+// Cada cargo se divide en palabras con .split(" ").
+// De cada palabra se toma la primera letra y se convierte en mayúscula.
+// Se concatenan las iniciales con puntos y se muestra el resultado.
+// ________________________________________________________________________________
+
+// Bloque 3: Ejercicios Individuales con Ciclos
+
+// EJERCICIO 1: Promedio de calificaciones mayores a 70
+let calificaciones = [65, 80, 90, 50, 75];
+let suma = 0;
+let contador = 0;
+
+for (let i = 0; i < calificaciones.length; i++) {
+  if (calificaciones[i] >= 70) {
+    suma += calificaciones[i];
+    contador++;
+  }
+}
+
+let promedio = contador > 0 ? (suma / contador).toFixed(2) : 0;
+console.log(`Promedio de notas ≥ 70: ${promedio}`);
+
+// Explicación:
+// Recorremos el arreglo de calificaciones con un ciclo for.
+// Solo acumulamos y contamos las notas que sean mayores o iguales a 70.
+// Luego calculamos el promedio (suma / cantidad).
+// .toFixed(2) redondea el resultado a 2 decimales.
+________________________________________________________________________________
+
+// EJERCICIO 2: Contar cuántos números negativos se ingresan
+let numeros = [3, -5, 0, 7, -1, -8];
+let negativos = 0;
+
+for (let i = 0; i < numeros.length; i++) {
+  if (numeros[i] < 0) {
+    negativos++;
+  }
+}
+
+console.log(`Cantidad de negativos: ${negativos}`);
+
+// Explicación:
+// Se recorre el arreglo de números y cada vez que se encuentra un valor menor que 0,
+// se incrementa el contador "negativos". Finalmente se muestra el total encontrado.
+// ________________________________________________________________________________
+
+// EJERCICIO 3: Promedio de edades: mayores vs menores de edad
+let edades = [17, 20, 35, 15, 18];
+let sumaMayores = 0, sumaMenores = 0;
+let contMayores = 0, contMenores = 0;
+
+for (let i = 0; i < edades.length; i++) {
+  if (edades[i] >= 18) {
+    sumaMayores += edades[i];
+    contMayores++;
+  } else {
+    sumaMenores += edades[i];
+    contMenores++;
+  }
+}
+
+let promedioMayores = contMayores > 0 ? (sumaMayores / contMayores).toFixed(2) : 0;
+let promedioMenores = contMenores > 0 ? (sumaMenores / contMenores).toFixed(2) : 0;
+
+console.log(`Promedio de mayores de edad: ${promedioMayores}`);
+console.log(`Promedio de menores de edad: ${promedioMenores}`);
+
+// Explicación:
+// Se separan las edades en dos grupos: mayores (≥18) y menores (<18).
+// Cada grupo tiene su propio acumulador y contador.
+// Luego se calcula el promedio de cada grupo usando suma / cantidad.
+// .toFixed(2) redondea a dos decimales.
+// ________________________________________________________________________________
+
+// EJERCICIO 4: Mostrar la tabla de multiplicar de un número
+let numero = 4;
+console.log(`Tabla del ${numero}:`);
+
+for (let i = 1; i <= 10; i++) {
+  console.log(`${numero} × ${i} = ${numero * i}`);
+}
+
+// Explicación:
+// El ciclo for va del 1 al 10.
+// En cada iteración, se multiplica el número ingresado por el valor del contador (i).
+// Se muestra cada operación y su resultado en pantalla.
+// ________________________________________________________________________________
+
+// EJERCICIO 5: Promedio de números pares e impares
+let valores = [2, 5, 8, 9, 4, 7];
+let sumaPares = 0, sumaImpares = 0;
+let contPares = 0, contImpares = 0;
+
+for (let i = 0; i < valores.length; i++) {
+  if (valores[i] % 2 === 0) {
+    sumaPares += valores[i];
+    contPares++;
+  } else {
+    sumaImpares += valores[i];
+    contImpares++;
+  }
+}
+
+let promedioPares = contPares > 0 ? (sumaPares / contPares).toFixed(2) : 0;
+let promedioImpares = contImpares > 0 ? (sumaImpares / contImpares).toFixed(2) : 0;
+
+console.log(`Promedio de pares: ${promedioPares}`);
+console.log(`Promedio de impares: ${promedioImpares}`);
+
+// Explicación:
+// Se evalúa si cada número es par o impar con el operador módulo (%).
+// Si es par, se acumula en sumaPares; si no, en sumaImpares.
+// Luego se calculan los promedios de cada grupo.
+// Se redondean los resultados con .toFixed(2).
+// ________________________________________________________________________________
+
+// Bloque 4: Versión con Arreglos (versión con arreglos del bloque 3)
+
+// EJERCICIO 1: Promedio de calificaciones mayores a 70
+let calificaciones = [65, 80, 90, 50, 75];
+let suma = 0;
+let contador = 0;
+
+for (let i = 0; i < calificaciones.length; i++) {
+  if (calificaciones[i] >= 70) {
+    suma += calificaciones[i];
+    contador++;
+  }
+}
+
+let promedio = contador > 0 ? (suma / contador).toFixed(2) : 0;
+console.log(`Promedio de calificaciones ≥ 70: ${promedio}`);
+
+// Explicación:
+// Se recorre la lista de calificaciones con un ciclo for.
+// Solo se suman y cuentan las calificaciones que sean mayores o iguales a 70.
+// Luego se calcula el promedio dividiendo la suma entre la cantidad.
+// El método .toFixed(2) redondea el resultado a dos decimales.
+// ________________________________________________________________________________
+
+// EJERCICIO 2: Contar números negativos en una lista
+let numeros = [3, -5, 0, 7, -1, -8];
+let negativos = 0;
+
+for (let i = 0; i < numeros.length; i++) {
+  if (numeros[i] < 0) {
+    negativos++;
+  }
+}
+
+console.log(`Cantidad de números negativos: ${negativos}`);
+
+// Explicación:
+// Se recorre la lista con un ciclo for.
+// Si un número es menor que 0, se incrementa el contador de negativos.
+// Al final se muestra la cantidad total encontrada.
+// ________________________________________________________________________________
+
+// EJERCICIO 3: Promedio de edades: mayores vs menores de edad
+let edades = [17, 20, 35, 15, 18];
+let sumaMayores = 0, sumaMenores = 0;
+let contMayores = 0, contMenores = 0;
+
+for (let i = 0; i < edades.length; i++) {
+  if (edades[i] >= 18) {
+    sumaMayores += edades[i];
+    contMayores++;
+  } else {
+    sumaMenores += edades[i];
+    contMenores++;
+  }
+}
+
+let promedioMayores = contMayores > 0 ? (sumaMayores / contMayores).toFixed(2) : 0;
+let promedioMenores = contMenores > 0 ? (sumaMenores / contMenores).toFixed(2) : 0;
+
+console.log(`Promedio de mayores de edad: ${promedioMayores}`);
+console.log(`Promedio de menores de edad: ${promedioMenores}`);
+
+// Explicación:
+// Se recorre el arreglo de edades y se separan en dos grupos:
+// mayores (≥18) y menores (<18).
+// Cada grupo tiene su propio contador y acumulador.
+// Luego se calculan los promedios y se muestran los resultados.
+// ________________________________________________________________________________
+
+// EJERCICIO 4: Mostrar tablas de multiplicar de varios números
+let listaNumeros = [3, 5];
+
+for (let i = 0; i < listaNumeros.length; i++) {
+  console.log(`Tabla del ${listaNumeros[i]}:`);
+  let tabla = "";
+  for (let j = 1; j <= 10; j++) {
+    tabla += (listaNumeros[i] * j) + (j < 10 ? ", " : "");
+  }
+  console.log(tabla + "\n");
+}
+
+// Explicación:
+// Se usa un ciclo externo para recorrer los números del arreglo.
+// Dentro, un ciclo interno genera la tabla de multiplicar del 1 al 10.
+// Los resultados se concatenan en una cadena y se imprimen en una sola línea.
+// ________________________________________________________________________________
+
+// EJERCICIO 5: Promedio de números pares e impares
+let lista = [2, 5, 8, 9, 4, 7];
+let sumaPares = 0, sumaImpares = 0;
+let contPares = 0, contImpares = 0;
+
+for (let i = 0; i < lista.length; i++) {
+  if (lista[i] % 2 === 0) {
+    sumaPares += lista[i];
+    contPares++;
+  } else {
+    sumaImpares += lista[i];
+    contImpares++;
+  }
+}
+
+let promedioPares = contPares > 0 ? (sumaPares / contPares).toFixed(2) : 0;
+let promedioImpares = contImpares > 0 ? (sumaImpares / contImpares).toFixed(2) : 0;
+
+console.log(`Promedio de pares: ${promedioPares}`);
+console.log(`Promedio de impares: ${promedioImpares}`);
+
+// Explicación:
+// Se recorre la lista y se separan los números según su tipo (par o impar).
+// Los pares se detectan con (n % 2 === 0) y los impares con (n % 2 !== 0).
+// Se calculan los promedios de ambos grupos por separado y se muestran.
+// ________________________________________________________________________________
+
